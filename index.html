@@ -9,6 +9,45 @@
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0D1130">
+  <style>
+    .downloads {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 24px 0 0;
+    }
+
+    .download-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 14px 18px;
+      border: 2px solid var(--or);
+      border-radius: var(--r-card);
+      background: var(--or);
+      color: var(--nuit);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .download-button:hover {
+      background: var(--nuit);
+      color: var(--or);
+    }
+
+    .download-button:focus-visible {
+      outline: 3px solid var(--craie);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .downloads { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
@@ -24,6 +63,11 @@
     <p class="lead">Application d'information et de statistiques sur les tirages
     Loto® et EuroMillions®.</p>
   </header>
+
+  <nav class="downloads" aria-label="Télécharger Boule&amp;Stats">
+    <a class="download-button" href="https://play.google.com/store/apps/details?id=com.boulestats.app">Télécharger sur Google Play</a>
+    <a class="download-button" href="https://apps.apple.com/app/boule-stats-loto-euromillions/id6834775312">Télécharger dans l’App Store</a>
+  </nav>
 
   <ul class="sommaire">
     <li><a href="support.html">Assistance et questions fréquentes
