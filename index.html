@@ -1,101 +1,84 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Boule&amp;Stats — Assistance et documents légaux</title>
-  <meta name="description" content="Assistance, politique de confidentialité, conditions d'utilisation et mentions légales de l'application Boule&amp;Stats, éditée par MPRO'ACT.">
-  <link rel="stylesheet" href="brand.css">
+  <title>Boule&amp;Stats — Loto, EuroMillions et statistiques | Android &amp; iPhone</title>
+  <meta name="description" content="Résultats Loto et EuroMillions, statistiques et suivi de grilles virtuelles. Téléchargez Boule&Stats et découvrez Premium, annuel ou à vie.">
+  <link rel="canonical" href="https://boulestats.mproact.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Boule&Stats — Les données à portée de main">
+  <meta property="og:description" content="Historique, statistiques et grilles virtuelles. Découvrez l’application sur Android et iPhone, puis choisissez votre offre Premium.">
+  <meta property="og:url" content="https://boulestats.mproact.com/">
+  <meta property="og:image" content="https://boulestats.mproact.com/assets/application-statistiques.webp">
+  <meta name="theme-color" content="#0D1130">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#0D1130">
-  <style>
-    .downloads {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin: 24px 0 0;
-    }
-
-    .download-button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 56px;
-      padding: 14px 18px;
-      border: 2px solid var(--or);
-      border-radius: var(--r-card);
-      background: var(--or);
-      color: var(--nuit);
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.4;
-      text-align: center;
-      text-decoration: none;
-    }
-
-    .download-button:hover {
-      background: var(--nuit);
-      color: var(--or);
-    }
-
-    .download-button:focus-visible {
-      outline: 3px solid var(--craie);
-      outline-offset: 4px;
-    }
-
-    @media (max-width: 600px) {
-      .downloads { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="landing.css">
+  <script src="landing.js" defer></script>
 </head>
-<body>
-
-<div class="marque">
-  <img src="logo.png" alt="Logo Boule&amp;Stats" width="48" height="48">
-  <a href="index.html">Boule<span class="et">&amp;</span>Stats</a>
-  <span class="roles">Édité par MPRO'ACT</span>
-</div>
-
-<main>
-  <header>
-    <h1>Assistance et documents légaux</h1>
-    <p class="lead">Application d'information et de statistiques sur les tirages
-    Loto® et EuroMillions®.</p>
+<body class="landing">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="topbar wrap">
+    <a class="brand" href="./" aria-label="Boule et Stats, accueil"><img src="logo.png" alt="" width="44" height="44">Boule<span>&amp;</span>Stats</a>
+    <nav aria-label="Navigation principale"><a href="#fonctionnalites">L’application</a><a href="#premium">Premium</a><a class="nav-download" href="#telecharger">Télécharger</a></nav>
   </header>
-
-  <nav class="downloads" aria-label="Télécharger Boule&amp;Stats">
-    <a class="download-button" href="https://play.google.com/store/apps/details?id=com.boulestats.app">Télécharger sur Google Play</a>
-    <a class="download-button" href="https://apps.apple.com/app/boule-stats-loto-euromillions/id6834775312">Télécharger dans l’App Store</a>
-  </nav>
-
-  <ul class="sommaire">
-    <li><a href="support.html">Assistance et questions fréquentes
-      <span>Restaurer un achat, résilier, synchroniser, nous écrire.</span></a></li>
-    <li><a href="privacy.html">Politique de confidentialité
-      <span>Quelles données sont traitées, pourquoi, et pendant combien de temps.</span></a></li>
-    <li><a href="cgu.html">Conditions générales d'utilisation
-      <span>Abonnement, offre Fondateurs, résiliation.</span></a></li>
-    <li><a href="mentions-legales.html">Mentions légales
-      <span>Éditeur, hébergeur, propriété intellectuelle.</span></a></li>
-    <li><a href="delete-data.html">Suppression des données
-      <span>Comment faire effacer ce qui vous concerne.</span></a></li>
-  </ul>
-
-  <div class="rg">
-    <strong>Jouer comporte des risques</strong> : endettement, isolement,
-    dépendance. Pour être aidé, appelez le <strong>09 74 75 13 13</strong>
-    (appel non surtaxé). Application réservée aux personnes majeures.
-  </div>
-
-  <footer>
-    MPRO'ACT SAS — 87 rue du Chemin Vert, 75011 Paris —
-    <a href="mailto:contact@mproact.com">contact@mproact.com</a><br>
-    Application indépendante, non affiliée à la Française des Jeux.
-    «&nbsp;Loto&nbsp;» et «&nbsp;EuroMillions&nbsp;» sont des marques citées à
-    titre informatif.
-  </footer>
-</main>
-
+  <main id="contenu">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">LOTO &amp; EUROMILLIONS · APPLICATION 18+</p>
+        <h1 id="hero-title">Les données<br>à portée <em>de main.</em></h1>
+        <p class="hero-lead">Retrouvez les tirages, explorez leurs statistiques et suivez vos grilles virtuelles. Tout votre historique, dans une seule application.</p>
+        <div class="store-links" id="telecharger" aria-label="Télécharger l’application">
+          <a class="store-button" href="https://play.google.com/store/apps/details?id=com.boulestats.app"><span><small>Télécharger sur</small>Google Play</span></a>
+          <a class="store-button secondary" href="https://apps.apple.com/fr/app/boule-stats-loto-euromillions/id6834775312"><span><small>Télécharger dans</small>l’App Store</span></a>
+        </div>
+        <p class="microcopy">Android · iPhone &amp; iPad · Achats intégrés</p>
+        <a class="text-link" href="#premium">Découvrez les offres Premium</a>
+        <p class="hero-limit">Les statistiques décrivent le passé. Elles ne prédisent pas les prochains tirages.</p>
+      </div>
+      <figure class="hero-visual"><img src="assets/application-statistiques.webp" width="720" height="1279" fetchpriority="high" alt="Capture Android de Boule et Stats : fréquences et écarts des numéros, avec choix de la période d’analyse."><figcaption>Visuel Android · données d’illustration historiques</figcaption></figure>
+    </section>
+    <aside id="draw-news" class="draw-news wrap" hidden aria-labelledby="draw-title">
+      <div><p class="eyebrow">L’ACTUALITÉ DES TIRAGES</p><h2 id="draw-title">EuroMillions · mardi 8 décembre 2026</h2><p><strong class="jackpot">140 millions d’euros annoncés*</strong></p><p>Un rendez-vous pour découvrir l’historique et les statistiques avec Boule&amp;Stats.</p></div>
+      <div class="draw-note"><p>*Montant non garanti, à partager au rang 1 dans les pays participants. Annonce FDJ vérifiée le 5 décembre 2026.</p><p>Premium concerne l’accès à l’application ; il n’augmente pas les chances de gagner.</p></div>
+    </aside>
+    <section class="features wrap section" id="fonctionnalites" aria-labelledby="features-title">
+      <div class="section-heading"><p class="eyebrow">OBSERVER. COMPRENDRE. EXPLORER.</p><h2 id="features-title">Un autre regard sur les tirages.</h2><p>Des outils concrets pour parcourir les données à votre rythme.</p></div>
+      <div class="feature-grid">
+        <article><span class="feature-icon" aria-hidden="true">◷</span><h3>Retrouvez les résultats</h3><p>Consultez les tirages Loto et EuroMillions et parcourez leur historique.</p></article>
+        <article><span class="feature-icon" aria-hidden="true">▥</span><h3>Explorez les statistiques</h3><p>Fréquences, écarts entre les sorties et associations observées : donnez du contexte aux chiffres.</p></article>
+        <article><span class="feature-icon" aria-hidden="true">▦</span><h3>Suivez vos grilles</h3><p>Créez des combinaisons et comparez vos grilles virtuelles aux résultats publiés.</p></article>
+      </div>
+      <p class="section-note">Application indépendante d’information et d’analyse. Aucun achat de ticket, aucune mise, aucun encaissement de gain.</p>
+    </section>
+    <section class="premium-section" id="premium" aria-labelledby="premium-title">
+      <div class="wrap">
+        <div class="premium-intro"><div><p class="eyebrow">BOULE&amp;STATS PREMIUM</p><h2 id="premium-title">Votre application.<br><em>Dans la durée.</em></h2></div><div><p>Continuez à utiliser Boule&amp;Stats avec l’offre qui vous convient. Votre soutien contribue à la pérennité de l’application, à ses mises à jour et à l’amélioration continue de ses méthodes de calcul statistique.</p><p class="muted">Ces évolutions portent sur l’analyse des données passées. Elles ne rendent pas les tirages prévisibles.</p></div></div>
+        <div class="pricing-heading"><h3>Les offres sur iPhone et iPad</h3><p>7 jours d’essai gratuit annoncés sur l’App Store, sans engagement.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card"><p class="eyebrow">PREMIUM ANNUEL</p><h3>Une année avec Boule&amp;Stats</h3><p class="price">9,49 € <span>/ an</span></p><p>Accès Premium pendant votre abonnement.</p><p class="terms">Reconduction automatique. Résiliation depuis votre compte App Store au moins 24 h avant l’échéance.</p><a class="button outline" href="https://apps.apple.com/fr/app/boule-stats-loto-euromillions/id6834775312">Découvrir l’offre annuelle</a></article>
+          <article class="price-card founder"><p class="eyebrow">OFFRE FONDATEURS</p><h3>Choisissez l’accès à vie</h3><p class="price">18,99 € <span>une seule fois</span></p><p>Un paiement unique pour l’accès Premium à vie.</p><p class="terms">Sans abonnement à renouveler, sans reconduction automatique. Choisissez « Offre Fondateurs » dans l’application.</p><a class="button" href="https://apps.apple.com/fr/app/boule-stats-loto-euromillions/id6834775312">Découvrir l’offre à vie</a></article>
+        </div>
+        <p class="price-source">Tarifs App Store France vérifiés le 5 décembre 2026. Le prix et les conditions affichés dans votre boutique au moment de l’achat font foi.</p>
+        <div class="android-offer"><div><h3>Vous êtes sur Android ?</h3><p>Retrouvez les offres et les tarifs Premium directement dans Boule&amp;Stats sur votre appareil.</p></div><a class="button outline" href="https://play.google.com/store/apps/details?id=com.boulestats.app">Découvrir sur Google Play</a></div>
+      </div>
+    </section>
+    <section class="start wrap section" aria-labelledby="start-title">
+      <figure><img src="assets/application-resultats.webp" width="720" height="1279" loading="lazy" alt="Capture Android de l’application présentant les résultats et l’historique du Loto."><figcaption>Visuel Android · exemple historique, pas le dernier tirage</figcaption></figure>
+      <div><p class="eyebrow">PRÊT À DÉCOUVRIR BOULE&amp;STATS ?</p><h2 id="start-title">Installez. Explorez.<br>Choisissez Premium.</h2><ol class="steps"><li><strong>Téléchargez l’application</strong><span>Choisissez Google Play ou l’App Store selon votre appareil.</span></li><li><strong>Prenez vos repères</strong><span>Découvrez les tirages, les statistiques et le suivi virtuel.</span></li><li><strong>Choisissez votre offre</strong><span>Dans l’application : Réglages, puis « Passer Premium ». Consultez les conditions et confirmez votre choix dans la boutique.</span></li></ol><a class="button" href="#telecharger">Télécharger Boule&amp;Stats</a></div>
+    </section>
+    <section class="faq wrap section" aria-labelledby="faq-title"><p class="eyebrow">EN TOUTE CLARTÉ</p><h2 id="faq-title">Vos questions, simplement.</h2>
+      <details><summary>Premium améliore-t-il mes chances de gagner ?</summary><p>Non. Chaque tirage est aléatoire et indépendant. Premium concerne l’accès à l’application et accompagne son développement ; aucune méthode de calcul ne garantit un résultat ni de meilleures chances.</p></details>
+      <details><summary>Comment activer ou restaurer Premium ?</summary><p>Ouvrez Réglages, puis « Passer Premium ». Si vous avez déjà payé, choisissez « Restaurer mes achats » avec le compte boutique utilisé lors de l’achat. <a href="support.html">Consulter l’assistance</a>.</p></details>
+      <details><summary>Quelle différence entre annuel et à vie ?</summary><p>L’offre annuelle se renouvelle tant que vous ne la résiliez pas. L’offre Fondateurs correspond à un paiement unique pour un accès à vie, sans renouvellement automatique. Vérifiez les offres disponibles et leurs conditions dans votre application.</p></details>
+      <details><summary>Puis-je jouer depuis Boule&amp;Stats ?</summary><p>Non. Boule&amp;Stats affiche des informations et des statistiques. Les grilles suivies sont virtuelles : l’application ne vend pas de tickets et ne permet pas de miser.</p></details>
+    </section>
+    <div class="wrap"><aside class="rg"><strong>18+ · Jouer comporte des risques.</strong> Application réservée aux personnes majeures. Les statistiques passées ne prédisent pas les prochains tirages. Boule&amp;Stats n’est ni affiliée, ni approuvée, ni sponsorisée par la Française des Jeux.</aside></div>
+  </main>
+  <footer class="wrap site-footer"><div><a class="brand" href="./">Boule<span>&amp;</span>Stats</a><p>Édité par MPRO’ACT SAS.<br>Les données à portée de main. Le choix vous appartient.</p></div><nav aria-label="Assistance et documents légaux"><a href="support.html">Assistance</a><a href="privacy.html">Confidentialité</a><a href="cgu.html">Conditions d’utilisation</a><a href="mentions-legales.html">Mentions légales</a><a href="delete-data.html">Suppression des données</a><a href="mailto:contact@mproact.com">Nous contacter</a></nav><p class="footer-note">« Loto » et « EuroMillions » sont des marques citées à titre informatif. © 2026 MPRO’ACT.</p></footer>
+  <nav class="mobile-download" aria-label="Téléchargement rapide"><a href="https://play.google.com/store/apps/details?id=com.boulestats.app">Google Play</a><a href="https://apps.apple.com/fr/app/boule-stats-loto-euromillions/id6834775312">App Store</a></nav>
 </body>
 </html>
