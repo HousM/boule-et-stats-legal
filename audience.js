@@ -63,6 +63,36 @@
   }
   function start() {
     if (loaded || !allowed()) return;
+    var page = location.origin + location.pathname;
+    var query = new URLSearchParams(location.search);
+    var labels = new URLSearchParams();
+    var config = {
+      // Only config sends the initial view. No manual page_view.
+      send_page_view: true, site_name: SITE, allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_prefix: SITE + '_audience', cookie_domain: HOST,
+      cookie_expires: 15552000, cookie_update: false,
+      cookie_flags: 'SameSite=Lax;Secure',
+      page_location: page, page_referrer: safeReferrer(), page_title: document.title,
+      linker: {accept_incoming: false, domains: []}
+    };
+    ['source', 'medium', 'campaign', 'content'].forEach(function (field) {
+      var key = 'utm_' + field;
+      var value = query.get(key);
+      if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) {
+        labels.set(key, value);
+        config[field === 'campaign' ? 'campaign_name' : 'campaign_' + field] = value;
+      }
+    });
+    // These static pages have no functional query parameters. The Google tag
+    // can use the browser URL even with page_location set. Sanitize it first,
+    // preserving in-page navigation and the four allowed campaign labels.
+    var clean = page + (labels.toString() ? '?' + labels.toString() : '') + location.hash;
+    if (location.href !== clean) {
+      try { history.replaceState(history.state, '', clean); }
+      catch (_) { return; }
+      if (location.href !== clean) return;
+    }
     loaded = true;
     window['ga-disable-' + ID] = false;
     window.dataLayer = window.dataLayer || [];
@@ -72,24 +102,12 @@
       ad_user_data: 'denied', ad_personalization: 'denied'
     });
     tag('js', new Date());
-    var config = {
-      // The config command alone sends the initial view. No manual page_view.
-      send_page_view: true, site_name: SITE, allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      cookie_prefix: SITE + '_audience', cookie_domain: HOST,
-      cookie_expires: 15552000, cookie_update: false,
-      cookie_flags: 'SameSite=Lax;Secure',
-      page_location: location.origin + location.pathname,
-      page_referrer: safeReferrer(), page_title: document.title,
-      linker: {accept_incoming: false, domains: []}
-    };
-    // Keep only short campaign labels; never send arbitrary URL parameters.
-    var query = new URLSearchParams(location.search);
-    ['source', 'medium', 'campaign', 'content'].forEach(function (field) {
-      var value = query.get('utm_' + field);
-      if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) {
-        config[field === 'campaign' ? 'campaign_name' : 'campaign_' + field] = value;
-      }
+    tag('set', {
+      page_location: page, page_referrer: config.page_referrer,
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      cookie_prefix: config.cookie_prefix, cookie_domain: HOST,
+      cookie_expires: config.cookie_expires, cookie_update: false,
+      cookie_flags: config.cookie_flags, ads_data_redaction: true
     });
     tag('config', ID, config);
     var script = document.createElement('script');
