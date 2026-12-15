@@ -3,8 +3,8 @@
 (() => {
   const notice = document.getElementById('draw-news');
   if (!notice) return;
-  const starts = Date.parse('2026-12-11T23:05:00+01:00');
-  const expires = Date.parse('2026-12-15T20:15:00+01:00');
+  const starts = Date.parse('2026-12-15T23:18:00+01:00');
+  const expires = Date.parse('2026-12-18T20:15:00+01:00');
   function refreshNotice() {
     const now = Date.now();
     notice.hidden = !(now >= starts && now < expires);
