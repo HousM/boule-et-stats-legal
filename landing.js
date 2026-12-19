@@ -3,13 +3,15 @@
 (() => {
   const notice = document.getElementById('draw-news');
   if (!notice) return;
-  const starts = Date.parse('2026-12-15T23:18:00+01:00');
-  const expires = Date.parse('2026-12-18T20:15:00+01:00');
+  const starts = Date.parse('2026-12-19T10:05:18+01:00');
+  const expires = Date.parse('2026-12-22T20:15:00+01:00');
   function refreshNotice() {
     const now = Date.now();
     notice.hidden = !(now >= starts && now < expires);
   }
   refreshNotice();
+  const remaining = expires - Date.now();
+  if (remaining > 0) setTimeout(refreshNotice, remaining);
   setInterval(refreshNotice, 30000);
   document.addEventListener('visibilitychange', refreshNotice);
 })();
